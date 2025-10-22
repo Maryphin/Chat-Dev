@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KMPDC Chatbot</title>
+    <style>
+        /* 🌐 General Page Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f8fb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: #004a99;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+        }
+
+        /* 💬 Chatbox Styling */
+        #chatbox {
+            width: 90%;
+            max-width: 480px;
+            height: 420px;
+            background-color: white;
+            border: 1.5px solid #cfd9e2;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            padding: 15px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        #chatbox p {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        b {
+            color: #004a99;
+        }
+
+        /* 🧠 Input + Button Styling */
+        #userInput {
+            width: 68%;
+            padding: 10px;
+            border: 1.8px solid #004a99;
+            border-radius: 20px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #004a99;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #003a7a;
+        }
+
+        /* 🗨️ Message Bubble Styling (simple version) */
+        .user-msg {
+            background-color: #e6f0ff;
+            padding: 8px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            max-width: 80%;
+        }
+
+        .bot-msg {
+            background-color: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            max-width: 80%;
+        }
+
+        /* 📱 Mobile responsiveness */
+        @media (max-width: 480px) {
+            #chatbox {
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>KMPDC Chatbot</h1>
+
+    <div id="chatbox"></div>
+
+    <input type="text" id="userInput" placeholder="Type a message..." autocomplete="off">
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        function sendMessage() {
+            let userText = document.getElementById("userInput").value.trim();
+            let chatbox = document.getElementById("chatbox");
+
+            if (userText === "") return;
+
+            // Display user message
+            chatbox.innerHTML += "<p><b>You:</b> <span class='user-msg'>" + userText + "</span></p>";
+
+            // Send to backend
+            fetch("/get?msg=" + encodeURIComponent(userText))
+                .then(response => response.text())
+                .then(data => {
+                    chatbox.innerHTML += "<p><b>Chatbot:</b> <span class='bot-msg'>" + data + "</span></p>";
+                    chatbox.scrollTop = chatbox.scrollHeight;
+                    document.getElementById("userInput").value = "";
+                })
+                .catch(error => {
+                    chatbox.innerHTML += "<p style='color:red;'><b>Error:</b> Unable to connect.</p>";
+                });
+        }
+    </script>
+</body>
+</html>

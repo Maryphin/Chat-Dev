@@ -1,0 +1,55 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good afternoon"],
+      "responses": ["Hello! How can I help you today?", "Hi there! What would you like to know about KMPDC?"]
+    },
+    {
+      "tag": "about_kmpdc",
+      "patterns": ["what is kmpdc", "tell me about kmpdc", "who are you", "what does kmpdc do"],
+      "responses": [
+        "The Kenya Medical Practitioners and Dentists Council (KMPDC) regulates medical and dental practice in Kenya.",
+        "KMPDC ensures that healthcare practitioners are qualified, licensed, and offer safe, ethical medical services."
+      ]
+    },
+    {
+      "tag": "registration",
+      "patterns": [
+        "how can I register as a doctor",
+        "how can I get licensed",
+        "doctor registration process",
+        "requirements for registration"
+      ],
+      "responses": [
+        "To register as a doctor, visit the KMPDC website and go to the registration section. You’ll find the requirements and application process there.",
+        "Registration is done online through the KMPDC portal. Make sure you have your academic and professional documents ready."
+      ]
+    },
+    {
+      "tag": "location",
+      "patterns": [
+        "where is kmpdc located",
+        "kmpdc office location",
+        "where can i find kmpdc"
+      ],
+      "responses": [
+        "KMPDC offices are located at KMPDC House, Woodlands Road, Hurlingham, Nairobi.",
+        "You can find KMPDC at KMPDC House, Hurlingham, off Argwings Kodhek Road, Nairobi."
+      ]
+    },
+    {
+      "tag": "contact",
+      "patterns": [
+        "how can i contact kmpdc",
+        "kmpdc email",
+        "kmpdc phone number",
+        "kmpdc contact"
+      ],
+      "responses": [
+        "You can contact KMPDC via email at info@kmpdc.go.ke or call 020-2726300.",
+        "Reach out to KMPDC through their official website or visit the offices during working hours."
+      ]
+    }
+  ]
+}
