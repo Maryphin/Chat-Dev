@@ -2,7 +2,7 @@ from flask import Flask, render_template, request
 from chatbot_logic import get_response
 
 app = Flask(__name__)
-
+#this is a comment
 @app.route("/")
 def home():
     return render_template("index.html")
